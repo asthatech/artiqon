@@ -1,4 +1,4 @@
-* TODO: paste your Firebase web-app config here (Firebase console →
+/*
    Project settings → Your apps → Config). While these still say
    PASTE_HERE the site runs in DEMO MODE (data saved in the browser only). */
 // Import the functions you need from the SDKs you need
