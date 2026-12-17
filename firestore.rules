@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // TODO: put YOUR admin email(s) here (same as adminEmails in src/config.js)
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.token.email in ['artiqon@gmail.com'];
+    }
+
+    // Anyone can browse products & the gallery; only you can change them
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Site content (banners, bio, etc.): public to read, only you can edit
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Bouquet Vault: anyone can see the live units; only you manage them
+    match /vault/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Discount codes: customers can check ONE code they typed, but can't list them
+    match /coupons/{code} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Reviews: customers submit (unapproved); only approved ones are public
+    match /reviews/{id} {
+      allow read: if resource.data.approved == true || isAdmin();
+      allow create: if request.resource.data.approved == false
+                    && request.resource.data.name is string
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() < 1500
+                    && request.resource.data.rating is number
+                    && request.resource.data.rating >= 1 && request.resource.data.rating <= 5;
+      allow update, delete: if isAdmin();
+    }
+
+    // Newsletter: anyone can join, only you can see the list
+    match /subscribers/{email} {
+      allow create: if request.resource.data.email is string && request.resource.data.email.size() < 200;
+      allow read, update, delete: if isAdmin();
+    }
+    match /gallery/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Customers can PLACE an order (not read or change one). Only you manage orders.
+    match /orders/{id} {
+      allow create: if request.resource.data.status == 'new'
+                    && request.resource.data.items is list
+                    && request.resource.data.items.size() > 0
+                    && request.resource.data.items.size() <= 20
+                    && request.resource.data.customer.name is string
+                    && request.resource.data.customer.name.size() < 100
+                    && request.resource.data.customer.phone is string
+                    && request.resource.data.total is number;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Public order-status record for the "Track order" page.
+    // Customers can look up ONE order by its number, but can't list them.
+    match /tracking/{orderNo} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.status == 'new';
+      allow update, delete: if isAdmin();
+    }
+
+    // Contact-form messages: anyone can send, only you can read.
+    match /messages/{id} {
+      allow create: if request.resource.data.message is string
+                    && request.resource.data.message.size() < 2000
+                    && request.resource.data.name is string;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

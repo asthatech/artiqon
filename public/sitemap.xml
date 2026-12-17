@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: replace YOUR-SITE.netlify.app with your real domain -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-SITE.netlify.app/</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/shop</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/gallery</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/about</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/contact</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/shipping-returns</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/custom-order</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/faq</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/reviews</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/track</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/privacy</loc></url>
+  <url><loc>https://YOUR-SITE.netlify.app/terms</loc></url>
+</urlset>
